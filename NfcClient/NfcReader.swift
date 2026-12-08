@@ -16,7 +16,7 @@ protocol NfcReaderDelegate: AnyObject {
 /// pe care utilizatorul le apropie de spate. Prezența cardului e monitorizată printr-un
 /// watchdog: comenzi ușoare periodice pe tag-ul conectat; la eroare se dă o a doua șansă
 /// (re-polling 2,5 s) — dacă același UID nu revine, se anunță plecarea cardului.
-final class NfcReader: NSObject, NFCTagReaderSession.Delegate {
+final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
 
     weak var delegate: NfcReaderDelegate?
 
