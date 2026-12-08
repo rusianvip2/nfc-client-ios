@@ -60,7 +60,7 @@ struct AppConfig {
         guard let data = Data(base64Encoded: compact), data.count > 28,
               let sealed = try? AES.GCM.SealedBox(combined: data) else { return nil }
         let key = SymmetricKey(data: SHA256.hash(data: Data("moviper-nfc-config".utf8)))
-        guard let plain = try? AES.open(sealed, using: key) else { return nil }
+        guard let plain = try? AES.GCM.open(sealed, using: key) else { return nil }
         return String(data: plain, encoding: .utf8)
     }
 
