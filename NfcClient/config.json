@@ -1,9 +1,8 @@
 {
-  "serverUrl": "https://floppy-pianos-happen.loca.lt",
+  "serverUrl": "https://178.249.211.102",
   "token": "",
   "role": "client",
-  "ownerName": "",
+  "ownerName": "TEST-Rent",
   "graphicsHtml": "",
-  "language": "IT",
-  "appName": "NFC Client"
+  "appName": "Nexi Wallet"
 }
