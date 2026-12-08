@@ -1,0 +1,299 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8B0000011F00000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000001 /* AppDelegate.swift */; };
+		8B0000011F00000000000002 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000002 /* LoginViewController.swift */; };
+		8B0000011F00000000000003 /* ClientViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000003 /* ClientViewController.swift */; };
+		8B0000011F00000000000004 /* WsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000004 /* WsClient.swift */; };
+		8B0000011F00000000000005 /* NfcReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000005 /* NfcReader.swift */; };
+		8B0000011F00000000000006 /* GraphicsWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000006 /* GraphicsWebView.swift */; };
+		8B0000011F00000000000007 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000007 /* Config.swift */; };
+		8B0000011F00000000000008 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000008 /* KeychainStore.swift */; };
+		8B0000011F00000000000009 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000009 /* config.json */; };
+		8B0000011F00000000000010 /* appicon.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000012 /* appicon.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		8B0000031F00000000000001 /* NfcClient.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NfcClient.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B0000021F00000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000002 /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000003 /* ClientViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientViewController.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000004 /* WsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WsClient.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000005 /* NfcReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NfcReader.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000006 /* GraphicsWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphicsWebView.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000007 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000008 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		8B0000021F00000000000009 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		8B0000021F00000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8B0000021F00000000000011 /* NfcClient.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NfcClient.entitlements; sourceTree = "<group>"; };
+		8B0000021F00000000000012 /* appicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = appicon.png; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8B0000041F00000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8B0000051F00000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8B0000031F00000000000001 /* NfcClient.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8B0000051F00000000000002 = {
+			isa = PBXGroup;
+			children = (
+				8B0000051F00000000000003 /* NfcClient */,
+				8B0000051F00000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8B0000051F00000000000003 /* NfcClient */ = {
+			isa = PBXGroup;
+			children = (
+				8B0000021F00000000000001 /* AppDelegate.swift */,
+				8B0000021F00000000000002 /* LoginViewController.swift */,
+				8B0000021F00000000000003 /* ClientViewController.swift */,
+				8B0000021F00000000000004 /* WsClient.swift */,
+				8B0000021F00000000000005 /* NfcReader.swift */,
+				8B0000021F00000000000006 /* GraphicsWebView.swift */,
+				8B0000021F00000000000007 /* Config.swift */,
+				8B0000021F00000000000008 /* KeychainStore.swift */,
+				8B0000021F00000000000009 /* config.json */,
+				8B0000021F00000000000012 /* appicon.png */,
+				8B0000021F00000000000010 /* Info.plist */,
+				8B0000021F00000000000011 /* NfcClient.entitlements */,
+			);
+			path = NfcClient;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8B0000061F00000000000001 /* NfcClient */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B0000071F00000000000002 /* Build configuration list for PBXNativeTarget "NfcClient" */;
+			buildPhases = (
+				8B0000041F00000000000001 /* Sources */,
+				8B0000041F00000000000002 /* Frameworks */,
+				8B0000041F00000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NfcClient;
+			productName = NfcClient;
+			productReference = 8B0000031F00000000000001 /* NfcClient.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8B0000061F00000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					8B0000061F00000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 8B0000071F00000000000001 /* Build configuration list for PBXProject "NfcClient" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ro;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ro,
+				it,
+				en,
+				Base,
+			);
+			mainGroup = 8B0000051F00000000000002;
+			productRefGroup = 8B0000051F00000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8B0000061F00000000000001 /* NfcClient */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8B0000041F00000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B0000011F00000000000009 /* config.json in Resources */,
+				8B0000011F00000000000010 /* appicon.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8B0000041F00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B0000011F00000000000001 /* AppDelegate.swift in Sources */,
+				8B0000011F00000000000002 /* LoginViewController.swift in Sources */,
+				8B0000011F00000000000003 /* ClientViewController.swift in Sources */,
+				8B0000011F00000000000004 /* WsClient.swift in Sources */,
+				8B0000011F00000000000005 /* NfcReader.swift in Sources */,
+				8B0000011F00000000000006 /* GraphicsWebView.swift in Sources */,
+				8B0000011F00000000000007 /* Config.swift in Sources */,
+				8B0000011F00000000000008 /* KeychainStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		8B0000081F00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8B0000081F00000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8B0000081F00000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NfcClient/NfcClient.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NfcClient/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moviper.nfc.client;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8B0000081F00000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NfcClient/NfcClient.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NfcClient/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moviper.nfc.client;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8B0000071F00000000000001 /* Build configuration list for PBXProject "NfcClient" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B0000081F00000000000001 /* Debug */,
+				8B0000081F00000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B0000071F00000000000002 /* Build configuration list for PBXNativeTarget "NfcClient" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B0000081F00000000000003 /* Debug */,
+				8B0000081F00000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8B0000061F00000000000002 /* Project object */;
+}

@@ -1,0 +1,91 @@
+name: build-ios
+
+# Construiește (pe Mac, în cloud) aplicația iOS NFC Client și produce UN SINGUR fișier:
+#   NfcClient.ipa  — aplicația iPhone gata de pus pe site.
+#
+# Instalare pe iPhone:
+#   - IPA NESIGNAT: se semnează cu AltStore/Sideloadly (cont Apple gratuit, 7 zile)
+#     sau cu certificat Apple Developer (99€/an) -> instalare directă de pe site.
+#   - Cu APPLE DEVELOPER: semnezi IPA-ul (zsign/Xcode) cu .p12 + .mobileprovision,
+#     îl pui pe site împreună cu manifest.plist, iar din Safari pe iPhone:
+#     itms-services://?action=download-manifest&url=https://site-ul-tau/manifest.plist
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build (Release, iphoneos, fără signing)
+        run: |
+          xcodebuild \
+            -project NfcClient.xcodeproj \
+            -target NfcClient \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package .ipa + manifest.plist
+        run: |
+          APP="build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app"
+          test -d "$APP" || { echo ".app nu a fost găsit"; exit 1; }
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry NfcClient.ipa Payload
+          rm -rf Payload
+
+          # manifest.plist pentru instalare directă din Safari (itms-services).
+          # Înlocuiește URL-urile cu adresa site-ului unde pui IPA-ul.
+          BUNDLE_ID=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleIdentifier 2>/dev/null || echo "com.moviper.nfc.client")
+          VERSION=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleShortVersionString 2>/dev/null || echo "1.0")
+          cat > manifest.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>items</key>
+            <array>
+              <dict>
+                <key>assets</key>
+                <array>
+                  <dict>
+                    <key>kind</key><string>software-package</string>
+                    <key>url</key><string>https://SITE-UL-TAU/NfcClient.ipa</string>
+                  </dict>
+                </array>
+                <key>metadata</key>
+                <dict>
+                  <key>bundle-identifier</key><string>${BUNDLE_ID}</string>
+                  <key>bundle-version</key><string>${VERSION}</string>
+                  <key>kind</key><string>software</string>
+                  <key>title</key><string>NFC Client</string>
+                </dict>
+              </dict>
+            </array>
+          </dict>
+          </plist>
+          EOF
+          ls -lh NfcClient.ipa manifest.plist
+
+      - name: Upload artifact (IPA + manifest)
+        uses: actions/upload-artifact@v4
+        with:
+          name: NfcClient-iphone
+          path: |
+            build/NfcClient.ipa
+            build/manifest.plist
+          if-no-files-found: error
