@@ -1,20 +1,20 @@
-name: build-ios
+﻿name: build-ios
 
-# Construiește (pe Mac, în cloud) aplicația iOS NFC Client și produce UN SINGUR fișier:
-#   NfcClient.ipa  — aplicația iPhone gata de pus pe site.
+# ConstruieÈ™te (pe Mac, Ã®n cloud) aplicaÈ›ia iOS NFC Client È™i produce UN SINGUR fiÈ™ier:
+#   NfcClient.ipa  â€” aplicaÈ›ia iPhone gata de pus pe site.
 #
 # Instalare pe iPhone:
-#   - IPA NESIGNAT: se semnează cu AltStore/Sideloadly (cont Apple gratuit, 7 zile)
-#     sau cu certificat Apple Developer (99€/an) -> instalare directă de pe site.
+#   - IPA NESIGNAT: se semneazÄƒ cu AltStore/Sideloadly (cont Apple gratuit, 7 zile)
+#     sau cu certificat Apple Developer (99â‚¬/an) -> instalare directÄƒ de pe site.
 #   - Cu APPLE DEVELOPER: semnezi IPA-ul (zsign/Xcode) cu .p12 + .mobileprovision,
-#     îl pui pe site împreună cu manifest.plist, iar din Safari pe iPhone:
+#     Ã®l pui pe site Ã®mpreunÄƒ cu manifest.plist, iar din Safari pe iPhone:
 #     itms-services://?action=download-manifest&url=https://site-ul-tau/manifest.plist
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Xcode version
         run: xcodebuild -version
 
-      - name: Build (Release, iphoneos, fără signing)
+      - name: Build (Release, iphoneos, fÄƒrÄƒ signing)
         run: |
           xcodebuild \
             -project NfcClient.xcodeproj \
@@ -39,15 +39,15 @@ jobs:
       - name: Package .ipa + manifest.plist
         run: |
           APP="build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app"
-          test -d "$APP" || { echo ".app nu a fost găsit"; exit 1; }
+          test -d "$APP" || { echo ".app nu a fost gÄƒsit"; exit 1; }
           mkdir -p build/Payload
           cp -R "$APP" build/Payload/
           cd build
           zip -qry NfcClient.ipa Payload
           rm -rf Payload
 
-          # manifest.plist pentru instalare directă din Safari (itms-services).
-          # Înlocuiește URL-urile cu adresa site-ului unde pui IPA-ul.
+          # manifest.plist pentru instalare directÄƒ din Safari (itms-services).
+          # ÃŽnlocuieÈ™te URL-urile cu adresa site-ului unde pui IPA-ul.
           BUNDLE_ID=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleIdentifier 2>/dev/null || echo "com.moviper.nfc.client")
           VERSION=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleShortVersionString 2>/dev/null || echo "1.0")
           cat > manifest.plist <<EOF
