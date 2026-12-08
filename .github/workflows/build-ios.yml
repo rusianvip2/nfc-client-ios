@@ -10,8 +10,6 @@ name: build-ios
 #     îl pui pe site împreună cu manifest.plist, iar din Safari pe iPhone:
 #     itms-services://?action=download-manifest&url=https://site-ul-tau/manifest.plist
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
