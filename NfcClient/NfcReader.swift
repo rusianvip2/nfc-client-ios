@@ -103,18 +103,16 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
         }
     }
 
-    func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: Error?) {
+    func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: any Error) {
         self.session = nil
         connectedTag = nil
         stopPing()
-        if let e = error {
-            let code = (e as? NFCReaderError)?.code
-            let benign = code == .readerErrorUnsupportedFeature
-                || code == .readerErrorSessionTimeout
-                || code == .readerErrorUserCanceled
-            if !benign {
-                delegate?.nfcReader(self, didFailWithError: e.localizedDescription)
-            }
+        let code = (error as? NFCReaderError)?.code
+        let benign = code == .readerErrorUnsupportedFeature
+            || code == .readerErrorSessionTimeout
+            || code == .readerErrorUserCanceled
+        if !benign {
+            delegate?.nfcReader(self, didFailWithError: error.localizedDescription)
         }
         guard pollingWanted else { return }
         // sesiunea se închide automat după o eroare — o repornim
