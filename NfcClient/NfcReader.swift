@@ -43,8 +43,8 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
     }
 
     private func startSession() {
-        guard pollingWanted, session == nil, NFCTagReaderSession.readingAvailable else { return }
-        let s = NFCTagReaderSession(pollingOption: [.iso14443, .iso15693], delegate: self, queue: nil)
+        guard pollingWanted, session == nil, NFCTagReaderSession.readingAvailable,
+              let s = NFCTagReaderSession(pollingOption: [.iso14443, .iso15693], delegate: self, queue: nil) else { return }
         s.alertMessage = alertMessage
         session = s
         s.begin()
@@ -64,7 +64,7 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
 
     func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
         guard let tag = tags.first else { return }
-        session.connect(to: tag, timeout: 2.0) { [weak self] error in
+        session.connect(to: tag) { [weak self] error in
             guard let self = self else { return }
             if error != nil {
                 session.restartPolling()
@@ -82,7 +82,7 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
             case let t as NFCISO15693Tag:
                 uid = t.identifier
             case let t as NFCFeliCaTag:
-                uid = t.currentIdm
+                uid = t.currentIDm
             default:
                 session.restartPolling()
                 return
@@ -109,8 +109,8 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
         stopPing()
         let code = (error as? NFCReaderError)?.code
         let benign = code == .readerErrorUnsupportedFeature
-            || code == .readerErrorSessionTimeout
-            || code == .readerErrorUserCanceled
+            || code == .readerSessionInvalidationErrorSessionTimeout
+            || code == .readerSessionInvalidationErrorUserCanceled
         if !benign {
             delegate?.nfcReader(self, didFailWithError: error.localizedDescription)
         }
@@ -143,12 +143,12 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
         case let t as NFCMiFareTag:
             // GET_VERSION (0x60) — răspuns pe DESFire/Ultralight; pe Classic poate da eroare,
             // dar „a doua șansă” prin re-polling acoperă cazul.
-            t.transpile(command: Data([0x60])) { [weak self] _, error in self?.pingFailed(error) }
+            t.transceive(Data([0x60])) { [weak self] _, error in self?.pingFailed(error) }
         case let t as NFCISO7816Tag:
             guard let apdu = NFCISO7816APDU(data: Data([0x00, 0xA4, 0x00, 0x00, 0x00])) else { return }
-            t.sendCommand(apdu: apdu) { [weak self] _, _, error in self?.pingFailed(error) }
+            t.sendCommand(apdu: apdu) { [weak self] _, _, _, error in self?.pingFailed(error) }
         case let t as NFCISO15693Tag:
-            t.readBlock(blockNumber: 0) { [weak self] _, error in self?.pingFailed(error) }
+            t.readSingleBlock(requestFlags: .highDataRate, blockNumber: 0) { [weak self] _, error in self?.pingFailed(error) }
         default:
             break
         }
