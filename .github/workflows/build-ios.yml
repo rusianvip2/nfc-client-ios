@@ -29,8 +29,9 @@ jobs:
             -target NfcClient \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedData \
             build \
+            SYMROOT=build/Products \
+            OBJROOT=build/Intermediates \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -38,7 +39,7 @@ jobs:
 
       - name: Package .ipa + manifest.plist
         run: |
-          APP="build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app"
+          APP="build/Products/Release-iphoneos/NfcClient.app"
           test -d "$APP" || { echo ".app nu a fost gÄƒsit"; exit 1; }
           mkdir -p build/Payload
           cp -R "$APP" build/Payload/
@@ -48,8 +49,8 @@ jobs:
 
           # manifest.plist pentru instalare directÄƒ din Safari (itms-services).
           # ÃŽnlocuieÈ™te URL-urile cu adresa site-ului unde pui IPA-ul.
-          BUNDLE_ID=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleIdentifier 2>/dev/null || echo "com.moviper.nfc.client")
-          VERSION=$(defaults read "$PWD/../build/DerivedData/Build/Products/Release-iphoneos/NfcClient.app/Info" CFBundleShortVersionString 2>/dev/null || echo "1.0")
+          BUNDLE_ID=$(defaults read "$APP/Info" CFBundleIdentifier 2>/dev/null || echo "com.moviper.nfc.client")
+          VERSION=$(defaults read "$APP/Info" CFBundleShortVersionString 2>/dev/null || echo "1.0")
           cat > manifest.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
