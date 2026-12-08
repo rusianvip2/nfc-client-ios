@@ -143,7 +143,7 @@ final class NfcReader: NSObject, NFCTagReaderSessionDelegate {
         case let t as NFCMiFareTag:
             // GET_VERSION (0x60) — răspuns pe DESFire/Ultralight; pe Classic poate da eroare,
             // dar „a doua șansă” prin re-polling acoperă cazul.
-            t.transceive(Data([0x60])) { [weak self] _, error in self?.pingFailed(error) }
+            t.sendMiFareCommand(commandPacket: Data([0x60])) { [weak self] _, error in self?.pingFailed(error) }
         case let t as NFCISO7816Tag:
             guard let apdu = NFCISO7816APDU(data: Data([0x00, 0xA4, 0x00, 0x00, 0x00])) else { return }
             t.sendCommand(apdu: apdu) { [weak self] _, _, _, error in self?.pingFailed(error) }
