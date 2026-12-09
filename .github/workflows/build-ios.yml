@@ -30,10 +30,14 @@ on:
         description: "Grafica HTML base64 (doar pentru client)"
         required: false
         default: ""
+      runner:
+        description: "Eticheta runner-ului (macos-15 / macos-15-intel / macos-26)"
+        required: false
+        default: macos-15
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
