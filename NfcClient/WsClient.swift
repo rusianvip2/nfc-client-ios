@@ -121,6 +121,15 @@ final class WsClient: NSObject, URLSessionWebSocketDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.heartbeatSeconds, execute: item)
     }
 
+    // MARK: - URLSessionDelegate (TLS pin — model TlsPin.java din Android)
+
+    /// Handshake-ul WebSocket trece prin același pin SHA-256: se acceptă doar
+    /// certificatul panoului, indiferent de IP/domeniu (SAN-ul nu e verificat).
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                    completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        TlsPin.handle(challenge, completionHandler)
+    }
+
     // MARK: - URLSessionWebSocketDelegate
 
     func urlSession(_ session: URLSession, webSocketTask: URLSessionWebSocketTask,

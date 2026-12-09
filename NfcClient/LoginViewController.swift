@@ -334,7 +334,7 @@ final class LoginViewController: UIViewController {
         req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
         req.setValue("1", forHTTPHeaderField: "bypass-tunnel-reminder")
         req.httpBody = try? JSONSerialization.data(withJSONObject: ["username": username, "password": password])
-        URLSession.shared.dataTask(with: req) { data, _, error in
+        TlsPin.session.dataTask(with: req) { data, _, error in
             if let error = error {
                 completion(.failure(error))
                 return

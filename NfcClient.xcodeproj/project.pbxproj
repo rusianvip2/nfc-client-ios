@@ -16,6 +16,7 @@
 		8B0000011F00000000000007 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000007 /* Config.swift */; };
 		8B0000011F00000000000008 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000008 /* KeychainStore.swift */; };
 		8B0000011F00000000000009 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000009 /* config.json */; };
+		8B0000011F0000000000000A /* TlsPin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000021F0000000000000A /* TlsPin.swift */; };
 		8B0000011F00000000000010 /* appicon.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B0000021F00000000000012 /* appicon.png */; };
 /* End PBXBuildFile section */
 
@@ -30,6 +31,7 @@
 		8B0000021F00000000000007 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		8B0000021F00000000000008 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		8B0000021F00000000000009 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		8B0000021F0000000000000A /* TlsPin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TlsPin.swift; sourceTree = "<group>"; };
 		8B0000021F00000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8B0000021F00000000000011 /* NfcClient.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NfcClient.entitlements; sourceTree = "<group>"; };
 		8B0000021F00000000000012 /* appicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = appicon.png; sourceTree = "<group>"; };
@@ -73,6 +75,7 @@
 				8B0000021F00000000000006 /* GraphicsWebView.swift */,
 				8B0000021F00000000000007 /* Config.swift */,
 				8B0000021F00000000000008 /* KeychainStore.swift */,
+				8B0000021F0000000000000A /* TlsPin.swift */,
 				8B0000021F00000000000009 /* config.json */,
 				8B0000021F00000000000012 /* appicon.png */,
 				8B0000021F00000000000010 /* Info.plist */,
@@ -161,6 +164,7 @@
 				8B0000011F00000000000006 /* GraphicsWebView.swift in Sources */,
 				8B0000011F00000000000007 /* Config.swift in Sources */,
 				8B0000011F00000000000008 /* KeychainStore.swift in Sources */,
+				8B0000011F0000000000000A /* TlsPin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
