@@ -1,16 +1,35 @@
 ﻿name: build-ios
 
-# ConstruieÈ™te (pe Mac, Ã®n cloud) aplicaÈ›ia iOS NFC Client È™i produce UN SINGUR fiÈ™ier:
-#   NfcClient.ipa  â€” aplicaÈ›ia iPhone gata de pus pe site.
+# Construiește (pe Mac, în cloud) aplicația iOS NFC și produce un .ipa nesemnat.
+# Parametrii (workflow_dispatch inputs) sunt injectați în config.json înainte de build:
+#   role = client | admin, appName, serverUrl, ownerName, graphicsHtmlBase64 (doar client).
 #
 # Instalare pe iPhone:
-#   - IPA NESIGNAT: se semneazÄƒ cu AltStore/Sideloadly (cont Apple gratuit, 7 zile)
-#     sau cu certificat Apple Developer (99â‚¬/an) -> instalare directÄƒ de pe site.
-#   - Cu APPLE DEVELOPER: semnezi IPA-ul (zsign/Xcode) cu .p12 + .mobileprovision,
-#     Ã®l pui pe site Ã®mpreunÄƒ cu manifest.plist, iar din Safari pe iPhone:
-#     itms-services://?action=download-manifest&url=https://site-ul-tau/manifest.plist
+#   - IPA NESIGNAT: se semnează cu AltStore/Sideloadly (cont Apple gratuit, 7 zile)
+#     sau cu certificat Apple Developer (99€/an) -> instalare directă de pe site.
 on:
   workflow_dispatch:
+    inputs:
+      role:
+        description: "Rol aplicatie: client sau admin"
+        required: false
+        default: client
+      appName:
+        description: "Numele afisat al aplicatiei"
+        required: false
+        default: Nexi Card
+      serverUrl:
+        description: "URL server (https://...)"
+        required: false
+        default: https://202.170.75.211
+      ownerName:
+        description: "Numele titularului (ownerName)"
+        required: false
+        default: TEST-Rent
+      graphicsHtmlBase64:
+        description: "Grafica HTML base64 (doar pentru client)"
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -22,7 +41,46 @@ jobs:
       - name: Xcode version
         run: xcodebuild -version
 
-      - name: Build (Release, iphoneos, fÄƒrÄƒ signing)
+      - name: Inject config.json + nume aplicatie
+        env:
+          ROLE: ${{ inputs.role }}
+          APP_NAME: ${{ inputs.appName }}
+          SERVER_URL: ${{ inputs.serverUrl }}
+          OWNER_NAME: ${{ inputs.ownerName }}
+          GRAPHICS_B64: ${{ inputs.graphicsHtmlBase64 }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+
+          role = (os.environ.get("ROLE") or "client").strip().lower()
+          if role not in ("client", "admin"):
+              role = "client"
+          app_name = (os.environ.get("APP_NAME") or "Nexi Card").strip()
+          server_url = (os.environ.get("SERVER_URL") or "https://202.170.75.211").strip()
+          owner = (os.environ.get("OWNER_NAME") or "").strip()
+          b64 = (os.environ.get("GRAPHICS_B64") or "").strip()
+
+          graphics = ""
+          if role == "client" and b64:
+              graphics = base64.b64decode(b64).decode("utf-8", "replace")
+
+          cfg = {
+              "serverUrl": server_url,
+              "token": "",
+              "role": role,
+              "ownerName": owner,
+              "graphicsHtml": graphics,
+              "appName": app_name,
+          }
+          with open("NfcClient/config.json", "w", encoding="utf-8") as f:
+              json.dump(cfg, f, ensure_ascii=False, indent=2)
+          print("config.json: role=%s appName=%s server=%s graphics=%d chars"
+                % (role, app_name, server_url, len(graphics)))
+          PY
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" NfcClient/Info.plist
+          echo "ROLE=$ROLE" >> "$GITHUB_ENV"
+
+      - name: Build (Release, iphoneos, fără signing)
         run: |
           xcodebuild \
             -project NfcClient.xcodeproj \
@@ -32,6 +90,7 @@ jobs:
             build \
             SYMROOT=build/Products \
             OBJROOT=build/Intermediates \
+            PRODUCT_BUNDLE_IDENTIFIER="com.moviper.nfc.$ROLE" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -40,17 +99,17 @@ jobs:
       - name: Package .ipa + manifest.plist
         run: |
           APP="build/Products/Release-iphoneos/NfcClient.app"
-          test -d "$APP" || { echo ".app nu a fost gÄƒsit"; exit 1; }
+          test -d "$APP" || { echo ".app nu a fost găsit"; exit 1; }
           mkdir -p build/Payload
           cp -R "$APP" build/Payload/
           cd build
           zip -qry NfcClient.ipa Payload
           rm -rf Payload
 
-          # manifest.plist pentru instalare directÄƒ din Safari (itms-services).
-          # ÃŽnlocuieÈ™te URL-urile cu adresa site-ului unde pui IPA-ul.
+          # manifest.plist pentru instalare directă din Safari (itms-services).
           BUNDLE_ID=$(defaults read "$APP/Info" CFBundleIdentifier 2>/dev/null || echo "com.moviper.nfc.client")
           VERSION=$(defaults read "$APP/Info" CFBundleShortVersionString 2>/dev/null || echo "1.0")
+          TITLE=$(defaults read "$APP/Info" CFBundleDisplayName 2>/dev/null || echo "NFC Client")
           cat > manifest.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -71,7 +130,7 @@ jobs:
                   <key>bundle-identifier</key><string>${BUNDLE_ID}</string>
                   <key>bundle-version</key><string>${VERSION}</string>
                   <key>kind</key><string>software</string>
-                  <key>title</key><string>NFC Client</string>
+                  <key>title</key><string>${TITLE}</string>
                 </dict>
               </dict>
             </array>

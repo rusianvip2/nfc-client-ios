@@ -12,8 +12,8 @@ import WebKit
 ///   active — card cerut de admin: „ține cardul lipit de telefon”
 ///   paid   — plata efectuată, data {"amount":"..."}
 ///
-/// Flux: card_present → activate_card (de la admin) → pin (dacă nu e cunoscut) sau
-/// direct card_active → payment_done → paid (6 s) → idle/card.
+/// Flux: card_present → pin (cerut imediat după citire, dacă PIN-ul nu e deja
+/// cunoscut în sesiune) → activate_card (de la admin) → card_active → payment_done → paid (6 s) → idle/card.
 final class ClientViewController: UIViewController, NfcReaderDelegate {
 
     private let cfg: AppConfig
@@ -398,6 +398,14 @@ final class ClientViewController: UIViewController, NfcReaderDelegate {
 
         pushState("card", dataJson: Self.cardDataJson())
         setStatus("Card citit: " + cardId)
+
+        // PIN-ul se cere IMEDIAT după citire (nu așteptăm ca adminul să ceară
+        // cardul): astfel clientul vede mereu ecranul PIN după ce citește cardul.
+        // Dacă PIN-ul cardului e deja cunoscut în această sesiune, nu-l mai cerem.
+        if pinByCard[cardId] == nil {
+            pushState("pin", dataJson: "null")
+            setStatus(pinText())
+        }
     }
 
     func nfcReader(_ reader: NfcReader, cardDidLeave cardId: String) {

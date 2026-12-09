@@ -1,9 +1,10 @@
 import UIKit
 
-/// Punct de intrare — decide ecranul pornit:
+/// Punct de intrare — decide ecranul pornit după rolul din config.json:
 /// - dacă există token (salvat în Keychain dintr-un login anterior, sau token din config.json)
-///   pornește direct ecranul CLIENT;
-/// - altfel afișează ecranul de LOGIN (user + parolă → POST /api/nfc/app/login → Keychain).
+///   pornește direct ecranul rolului (CLIENT sau ADMIN);
+/// - altfel afișează ecranul de LOGIN (user + parolă → POST /api/nfc/app/login → Keychain),
+///   iar rolul primit de la server decide ecranul următor.
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
 
@@ -22,23 +23,41 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         let token = saved.isEmpty ? cfg.token : saved
 
         if token.isEmpty {
-            let login = LoginViewController(config: cfg) { [weak self] tok, _, user, owner in
-                self?.showClient(config: cfg, token: tok, username: user, ownerName: owner)
-            }
-            win.rootViewController = login
+            win.rootViewController = makeLogin(config: cfg)
         } else {
-            win.rootViewController = ClientViewController(config: cfg, token: token,
-                                                          username: "", ownerName: cfg.ownerName)
+            win.rootViewController = makeRoot(config: cfg, token: token, role: cfg.role,
+                                              username: "", ownerName: cfg.ownerName)
         }
         win.makeKeyAndVisible()
         return true
     }
 
-    private func showClient(config: AppConfig, token: String, username: String, ownerName: String) {
-        guard let win = window else { return }
-        UIView.transition(with: win, duration: 0.25, options: .transitionCrossDissolve, animations: {
-            win.rootViewController = ClientViewController(config: config, token: token,
-                                                          username: username, ownerName: ownerName)
-        }, completion: nil)
+    private func makeLogin(config: AppConfig) -> LoginViewController {
+        return LoginViewController(config: config) { [weak self] tok, role, user, owner in
+            guard let self = self, let win = self.window else { return }
+            let effective = role.isEmpty ? config.role : role
+            UIView.transition(with: win, duration: 0.25, options: .transitionCrossDissolve, animations: {
+                win.rootViewController = self.makeRoot(config: config, token: tok, role: effective,
+                                                       username: user, ownerName: owner)
+            }, completion: nil)
+        }
+    }
+
+    /// Ecranul rolului: ADMIN → lista de carduri + plată manuală, altfel CLIENT.
+    private func makeRoot(config: AppConfig, token: String, role: String,
+                          username: String, ownerName: String) -> UIViewController {
+        if role.lowercased() == "admin" {
+            let admin = AdminViewController(config: config, token: token,
+                                            username: username, ownerName: ownerName)
+            admin.onSessionLost = { [weak self] in
+                guard let self = self, let win = self.window else { return }
+                UIView.transition(with: win, duration: 0.25, options: .transitionCrossDissolve, animations: {
+                    win.rootViewController = self.makeLogin(config: config)
+                }, completion: nil)
+            }
+            return admin
+        }
+        return ClientViewController(config: config, token: token,
+                                    username: username, ownerName: ownerName)
     }
 }
