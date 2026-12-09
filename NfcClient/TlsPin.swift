@@ -63,6 +63,6 @@ enum TlsPin {
 final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
                     completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
-        TlsPin.handle(challenge, completionHandler)
+        TlsPin.handle(challenge, completionHandler: completionHandler)
     }
 }

@@ -127,7 +127,7 @@ final class WsClient: NSObject, URLSessionWebSocketDelegate {
     /// certificatul panoului, indiferent de IP/domeniu (SAN-ul nu e verificat).
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
                     completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
-        TlsPin.handle(challenge, completionHandler)
+        TlsPin.handle(challenge, completionHandler: completionHandler)
     }
 
     // MARK: - URLSessionWebSocketDelegate
